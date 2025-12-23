@@ -1,0 +1,48 @@
+<UserControl x:Class="BillBlitz.Controls.Sidebar"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vms="clr-namespace:BillBlitz.ViewModels">
+
+    <Border Background="#1E1E2E" Width="250" Padding="15">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,20">
+                <Image Source="/BillBlitz;component/Images/logo.png" Width="30" Height="30" Margin="0,0,10,0"/>
+                <TextBlock Text="BillBlitz" Foreground="{StaticResource AccentOrange}" FontSize="24" FontWeight="Bold" VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="1">
+                <Button Content="Home" Style="{StaticResource SidebarButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="{x:Static vms:MainViewModel.DashboardViewName}"/>
+                <Button Content="AI Billing" Style="{StaticResource SidebarButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="{x:Static vms:MainViewModel.BillingViewName}"/>
+                <Button Content="Sales Invoice" Style="{StaticResource SidebarButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="{x:Static vms:MainViewModel.SalesInvoiceViewName}"/>
+                <Button Content="Expense Invoice" Style="{StaticResource SidebarButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="{x:Static vms:MainViewModel.ExpenseInvoiceViewName}"/>
+                <Button Content="Inventory" Style="{StaticResource SidebarButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="{x:Static vms:MainViewModel.InventoryViewName}"/>
+                <Button Content="Customer" Style="{StaticResource SidebarButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="{x:Static vms:MainViewModel.CustomersViewName}"/>
+                <Button Content="About Company" Style="{StaticResource SidebarButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="{x:Static vms:MainViewModel.AboutViewName}"/>
+            </StackPanel>
+
+            <Border Grid.Row="3" Background="#2B2B3D" CornerRadius="10" Padding="10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="LOGGED IN AS" FontSize="10" Foreground="#888888" FontWeight="Bold"/>
+                        <TextBlock Text="{Binding CurrentUser}" Foreground="White" FontSize="14" FontWeight="SemiBold"/>
+                        <TextBlock Text="{Binding CurrentEmail}" Foreground="#FF9800" FontSize="10" TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                    <Button Grid.Column="1" Command="{Binding LogoutCommand}" Background="Transparent" BorderThickness="0" Padding="5" Cursor="Hand">
+                        <Path Data="M10.09,15.59L11.5,17L16.5,12L11.5,7L10.09,8.41L12.67,11H3V13H12.67L10.09,15.59M19,3H5C3.89,3 3,3.9 3,5V9H5V5H19V19H5V15H3V19C3,20.1 3.89,21 5,21H19C20.1,21 21,20.1 21,19V5C21,3.9 20.1,3 19,3Z" Fill="#F44336" Height="18" Width="18" Stretch="Uniform"/>
+                    </Button>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</UserControl>

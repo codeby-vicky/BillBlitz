@@ -1,0 +1,65 @@
+<UserControl x:Class="BillBlitz.Views.SplashView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Background="#1E1E2E">
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+
+            <Image x:Name="AppLogo"
+                   Source="/BillBlitz;component/Images/logo.png"
+                   Width="120" Height="120"
+                   Margin="0,0,0,20"
+                   RenderTransformOrigin="0.5,0.5">
+                <Image.RenderTransform>
+                    <ScaleTransform ScaleX="0" ScaleY="0"/>
+                </Image.RenderTransform>
+            </Image>
+
+            <TextBlock x:Name="LogoText" 
+                       Text="BillBlitz" 
+                       FontSize="50" 
+                       FontWeight="Bold" 
+                       Foreground="#FF9800" 
+                       HorizontalAlignment="Center"
+                       Opacity="0"/>
+
+            <TextBlock x:Name="SubText" 
+                       Text="Smart Billing Solutions" 
+                       FontSize="18" 
+                       Foreground="White" 
+                       HorizontalAlignment="Center" 
+                       Opacity="0"
+                       Margin="0,5,0,0"/>
+        </StackPanel>
+
+        <Grid.Triggers>
+            <EventTrigger RoutedEvent="UserControl.Loaded">
+                <BeginStoryboard>
+                    <Storyboard>
+                        <DoubleAnimation Storyboard.TargetName="AppLogo" 
+                                         Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
+                                         To="1" Duration="0:0:0.6">
+                            <DoubleAnimation.EasingFunction>
+                                <BackEase EasingMode="EaseOut"/>
+                            </DoubleAnimation.EasingFunction>
+                        </DoubleAnimation>
+                        <DoubleAnimation Storyboard.TargetName="AppLogo" 
+                                         Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
+                                         To="1" Duration="0:0:0.6">
+                            <DoubleAnimation.EasingFunction>
+                                <BackEase EasingMode="EaseOut"/>
+                            </DoubleAnimation.EasingFunction>
+                        </DoubleAnimation>
+
+                        <DoubleAnimation Storyboard.TargetName="LogoText" 
+                                         Storyboard.TargetProperty="Opacity"
+                                         To="1" BeginTime="0:0:0.4" Duration="0:0:0.5"/>
+
+                        <DoubleAnimation Storyboard.TargetName="SubText" 
+                                         Storyboard.TargetProperty="Opacity"
+                                         To="1" BeginTime="0:0:0.6" Duration="0:0:0.5"/>
+                    </Storyboard>
+                </BeginStoryboard>
+            </EventTrigger>
+        </Grid.Triggers>
+    </Grid>
+</UserControl>
